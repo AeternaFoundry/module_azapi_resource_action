@@ -18,6 +18,11 @@ Optional:
     - sensitive_body_version
     - sensitive_response_export_values
     - when
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -42,6 +47,12 @@ EOT
     sensitive_body_version           = optional(map(string))
     sensitive_response_export_values = optional(any)
     when                             = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
